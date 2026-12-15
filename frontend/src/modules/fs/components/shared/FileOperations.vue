@@ -1,14 +1,14 @@
 <template>
   <div>
-    <div class="flex flex-wrap items-center justify-between gap-2 py-2">
+    <div class="flex flex-wrap items-center justify-between gap-2 py-1">
       <!-- 左侧操作按钮组 -->
-      <div class="flex items-center space-x-2">
-        <!-- 上传文件按钮 -->
+      <div class="flex items-center gap-2">
+        <!-- 上传文件按钮（主操作） -->
         <button
           v-if="!isVirtual"
+          type="button"
           @click="openUploadFileDialog"
-          class="inline-flex items-center justify-center p-2 sm:px-4 sm:py-1.5 rounded-md sm:rounded-full transition-all duration-200 text-sm font-medium shadow-sm hover:shadow-md active:scale-95"
-          :class="darkMode ? 'bg-gray-700 hover:bg-gray-600 text-white' : 'bg-white hover:bg-gray-50 text-gray-700 border border-gray-200'"
+          class="inline-flex items-center justify-center p-2 sm:px-3 sm:py-1.5 rounded-md transition-colors duration-150 text-xs sm:text-sm font-medium bg-primary-600 hover:bg-primary-700 text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
           :title="t('mount.operations.upload')"
         >
           <IconUpload size="sm" class="sm:mr-1.5" />
@@ -18,9 +18,10 @@
         <!-- 新建文件夹按钮 -->
         <button
           v-if="!isVirtual"
+          type="button"
           @click="createFolder"
-          class="inline-flex items-center justify-center p-2 sm:px-4 sm:py-1.5 rounded-md sm:rounded-full transition-all duration-200 text-sm font-medium shadow-sm hover:shadow-md active:scale-95"
-          :class="darkMode ? 'bg-gray-700 hover:bg-gray-600 text-white' : 'bg-white hover:bg-gray-50 text-gray-700 border border-gray-200'"
+          class="inline-flex items-center justify-center p-2 sm:px-3 sm:py-1.5 rounded-md border transition-colors duration-150 text-xs sm:text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+          :class="darkMode ? 'bg-gray-800 border-gray-700 hover:bg-gray-700 text-gray-200' : 'bg-white border-gray-200 hover:bg-gray-50 text-gray-700'"
           :title="t('mount.operations.createFolder')"
         >
           <IconFolderPlus size="sm" class="sm:mr-1.5" />
@@ -29,17 +30,16 @@
       </div>
 
       <!-- 右侧视图操作按钮组 -->
-      <div class="flex items-center space-x-2">
+      <div class="flex items-center gap-2">
         <!-- 文件篮按钮 -->
-        <div class="mr-2">
-          <FileBasket :dark-mode="darkMode" @task-created="$emit('task-created', $event)" @show-message="$emit('show-message', $event)" />
-        </div>
+        <FileBasket :dark-mode="darkMode" @task-created="$emit('task-created', $event)" @show-message="$emit('show-message', $event)" />
 
         <!-- 任务管理按钮 -->
         <button
+          type="button"
           @click="$emit('openTasksModal')"
-          class="inline-flex items-center justify-center p-2 sm:px-4 sm:py-1.5 rounded-md sm:rounded-full transition-all duration-200 text-sm font-medium shadow-sm hover:shadow-md active:scale-95 mr-2"
-          :class="darkMode ? 'bg-gray-700 hover:bg-gray-600 text-white' : 'bg-white hover:bg-gray-50 text-gray-700 border border-gray-200'"
+          class="inline-flex items-center justify-center p-2 sm:px-3 sm:py-1.5 rounded-md border transition-colors duration-150 text-xs sm:text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+          :class="darkMode ? 'bg-gray-800 border-gray-700 hover:bg-gray-700 text-gray-200' : 'bg-white border-gray-200 hover:bg-gray-50 text-gray-700'"
           :title="t('mount.operations.tasks')"
         >
           <IconTaskList size="sm" class="sm:mr-1.5" />
@@ -47,12 +47,13 @@
         </button>
 
         <!-- 视图切换按钮组 -->
-        <div class="flex rounded-md overflow-hidden border" :class="darkMode ? 'border-gray-700' : 'border-gray-300'">
+        <div class="flex rounded-md overflow-hidden border" :class="darkMode ? 'border-gray-700' : 'border-gray-200'">
           <!-- 列表视图按钮 -->
           <button
+            type="button"
             @click="changeViewMode('list')"
-            class="inline-flex items-center px-2 py-1.5 transition-colors text-sm"
-            :class="[viewMode === 'list' ? (darkMode ? 'bg-gray-700 text-white' : 'bg-gray-200 text-gray-800') : darkMode ? 'bg-gray-800 text-gray-400' : 'bg-white text-gray-500']"
+            class="inline-flex items-center px-2 py-1.5 transition-colors text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+            :class="[viewMode === 'list' ? (darkMode ? 'bg-gray-700 text-white' : 'bg-gray-100 text-gray-900') : darkMode ? 'bg-gray-800 text-gray-400 hover:text-gray-200' : 'bg-white text-gray-500 hover:text-gray-800']"
             :title="t('mount.viewModes.list')"
           >
             <IconList size="sm" />
@@ -60,9 +61,10 @@
 
           <!-- 网格视图按钮 -->
           <button
+            type="button"
             @click="changeViewMode('grid')"
-            class="inline-flex items-center px-2 py-1.5 transition-colors text-sm"
-            :class="[viewMode === 'grid' ? (darkMode ? 'bg-gray-700 text-white' : 'bg-gray-200 text-gray-800') : darkMode ? 'bg-gray-800 text-gray-400' : 'bg-white text-gray-500']"
+            class="inline-flex items-center px-2 py-1.5 border-l transition-colors text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+            :class="[darkMode ? 'border-gray-700' : 'border-gray-200', viewMode === 'grid' ? (darkMode ? 'bg-gray-700 text-white' : 'bg-gray-100 text-gray-900') : darkMode ? 'bg-gray-800 text-gray-400 hover:text-gray-200' : 'bg-white text-gray-500 hover:text-gray-800']"
             :title="t('mount.viewModes.grid')"
           >
             <IconGrid size="sm" />
@@ -70,10 +72,12 @@
 
           <!-- 图廊视图按钮 -->
           <button
+            type="button"
             @click="changeViewMode('gallery')"
-            class="inline-flex items-center px-2 py-1.5 transition-colors text-sm"
+            class="inline-flex items-center px-2 py-1.5 border-l transition-colors text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
             :class="[
-              viewMode === 'gallery' ? (darkMode ? 'bg-gray-700 text-white' : 'bg-gray-200 text-gray-800') : darkMode ? 'bg-gray-800 text-gray-400' : 'bg-white text-gray-500',
+              darkMode ? 'border-gray-700' : 'border-gray-200',
+              viewMode === 'gallery' ? (darkMode ? 'bg-gray-700 text-white' : 'bg-gray-100 text-gray-900') : darkMode ? 'bg-gray-800 text-gray-400 hover:text-gray-200' : 'bg-white text-gray-500 hover:text-gray-800',
             ]"
             :title="t('mount.viewModes.gallery')"
           >
@@ -83,9 +87,10 @@
 
         <!-- 刷新按钮 -->
         <button
+          type="button"
           @click="$emit('refresh')"
-          class="inline-flex items-center px-3 py-1.5 rounded-md transition-colors text-sm font-medium ml-2"
-          :class="darkMode ? 'bg-gray-700 hover:bg-gray-600 text-white' : 'bg-gray-100 hover:bg-gray-200 text-gray-700'"
+          class="inline-flex items-center p-2 sm:px-2.5 sm:py-1.5 rounded-md border transition-colors text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+          :class="darkMode ? 'bg-gray-800 border-gray-700 hover:bg-gray-700 text-gray-300' : 'bg-white border-gray-200 hover:bg-gray-50 text-gray-600'"
           :title="t('mount.operations.refresh')"
         >
           <IconRefresh size="sm" />

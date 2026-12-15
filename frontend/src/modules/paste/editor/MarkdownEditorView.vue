@@ -1,15 +1,16 @@
 <template>
-  <div class="editor-container mx-auto px-3 sm:px-6 flex-1 flex flex-col pt-6 sm:pt-8 w-full max-w-full sm:max-w-6xl">
+  <div class="editor-container mx-auto px-3 sm:px-6 flex-1 flex flex-col pt-4 sm:pt-5 w-full max-w-full sm:max-w-6xl">
     <!-- 隐藏的文件输入控件 -->
     <input type="file" ref="markdownImporter" accept=".md,.markdown,.mdown,.mkd" style="display: none" @change="importMarkdownFile" />
 
     <!-- 页面标题和模式切换 -->
-    <div class="header mb-4 border-b pb-2" :class="darkMode ? 'border-gray-700' : 'border-gray-200'">
-      <div class="flex justify-between items-center">
-        <h2 class="text-xl font-semibold">{{ $t("markdown.title") }}</h2>
+    <div class="header mb-3 border-b pb-2.5" :class="darkMode ? 'border-gray-800' : 'border-gray-200'">
+      <div class="flex justify-between items-center gap-3">
+        <h2 class="text-lg font-semibold tracking-tight">{{ $t("markdown.title") }}</h2>
         <button
-          class="px-2 py-1 text-sm rounded transition-colors"
-          :class="darkMode ? 'bg-gray-700 hover:bg-gray-600 text-gray-200' : 'bg-gray-100 hover:bg-gray-200 text-gray-700'"
+          type="button"
+          class="px-2.5 py-1 text-xs sm:text-sm font-medium rounded-md border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+          :class="darkMode ? 'bg-gray-800 border-gray-700 hover:bg-gray-700 text-gray-200' : 'bg-white border-gray-200 hover:bg-gray-50 text-gray-700'"
           @click="toggleEditorMode"
         >
           {{ isPlainTextMode ? $t("markdown.switchToMarkdown") : $t("markdown.switchToPlainText") }}
@@ -411,6 +412,7 @@ const saveContent = async (formData) => {
 
     // 根据错误消息内容进行分类处理
     if (error.message && error.message.includes("已被占用")) {
+      formRef.value?.expandShareOptions?.();
       handleStatusMessage(t("markdown.messages.linkOccupied"));
     } else if (error.message && error.message.includes("权限")) {
       handleStatusMessage(t("common.noPermission"));

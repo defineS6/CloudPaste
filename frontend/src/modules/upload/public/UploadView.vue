@@ -1,7 +1,7 @@
 <template>
-  <div class="file-upload-container mx-auto px-3 sm:px-6 flex-1 flex flex-col pt-6 sm:pt-8 w-full max-w-full sm:max-w-6xl">
-    <div class="header mb-4 border-b pb-2" :class="darkMode ? 'border-gray-700' : 'border-gray-200'">
-      <h2 class="text-xl font-semibold">{{ t("file.uploadPageTitle") }}</h2>
+  <div class="file-upload-container mx-auto px-3 sm:px-6 flex-1 flex flex-col pt-4 sm:pt-5 w-full max-w-full sm:max-w-6xl">
+    <div class="header mb-3 border-b pb-2.5" :class="darkMode ? 'border-gray-800' : 'border-gray-200'">
+      <h2 class="text-lg font-semibold tracking-tight">{{ t("file.uploadPageTitle") }}</h2>
     </div>
 
     <!-- 权限管理组件 -->
@@ -34,8 +34,7 @@
           <h3 class="text-lg font-medium" :class="darkMode ? 'text-gray-100' : 'text-gray-800'">{{ t("file.shareResultsTitle") }}</h3>
           <button
             type="button"
-            class="px-3 py-1.5 text-sm rounded-md border"
-            :class="darkMode ? 'border-gray-600 text-gray-300 hover:bg-gray-700' : 'border-gray-300 text-gray-600 hover:bg-gray-100'"
+            class="btn-secondary !px-3 !py-1.5 text-xs sm:text-sm"
             @click="clearShareResults"
           >
             {{ t("file.clearShareResults") }}
@@ -51,7 +50,7 @@
           >
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
               <span class="text-sm font-medium truncate" :class="darkMode ? 'text-gray-100' : 'text-gray-800'">{{ item.filename }}</span>
-              <span v-if="item.storageLabel" class="text-xs px-2 py-0.5 rounded-full" :class="darkMode ? 'bg-gray-700 text-gray-300' : 'bg-gray-100 text-gray-600'">
+              <span v-if="item.storageLabel" class="text-xs px-2 py-0.5 rounded" :class="darkMode ? 'bg-gray-700 text-gray-300' : 'bg-gray-100 text-gray-600'">
                 {{ item.storageLabel }}
               </span>
             </div>

@@ -2,12 +2,12 @@
   <div>
     <!-- 桌面端侧边栏 - 为全局header留出空间，支持收缩 -->
     <div
-      class="hidden md:block fixed left-0 top-16 border-r shadow-md z-30 transition-all duration-300"
-      :class="[isCollapsed ? 'w-16' : 'w-64', 'h-[calc(100vh-4rem)]', darkMode ? 'bg-gray-800 border-gray-700' : 'bg-white border-gray-200']"
+      class="hidden md:block fixed left-0 top-14 border-r z-30 transition-all duration-300"
+      :class="[isCollapsed ? 'w-16' : 'w-64', 'h-[calc(100vh-3.5rem)]', darkMode ? 'bg-gray-800 border-gray-700' : 'bg-white border-gray-200']"
     >
       <div class="flex flex-col h-full">
         <!-- 桌面端头部区域 - Logo + 标题 + 收缩按钮 -->
-        <div class="h-16 flex-shrink-0 border-b flex items-center" :class="darkMode ? 'border-gray-700' : 'border-gray-200'">
+        <div class="h-14 flex-shrink-0 border-b flex items-center" :class="darkMode ? 'border-gray-700' : 'border-gray-200'">
           <!-- 统一容器，避免重复创建img元素 -->
           <div class="relative w-full h-full flex items-center" :class="isCollapsed ? 'justify-center' : 'px-4'">
             <!-- 站点图标 - 单一元素，通过CSS控制位置 -->
@@ -53,8 +53,9 @@
             >
               <button
                 v-if="!isCollapsed"
+                type="button"
                 @click="toggleCollapse"
-                class="p-1.5 rounded-md transition-colors ml-2 flex-shrink-0"
+                class="p-1.5 rounded-md transition-colors ml-2 flex-shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
                 :class="darkMode ? 'text-gray-400 hover:text-gray-200 hover:bg-gray-700' : 'text-gray-500 hover:text-gray-700 hover:bg-gray-100'"
                 :title="t('admin.sidebar.collapse')"
               >
@@ -65,8 +66,9 @@
             <!-- 展开按钮 - 收缩状态显示，位于侧边栏右边缘 -->
             <button
               v-if="isCollapsed"
+              type="button"
               @click="toggleCollapse"
-              class="absolute -right-3 top-1/2 transform -translate-y-1/2 w-6 h-6 rounded-full border shadow-sm transition-all flex items-center justify-center"
+              class="absolute -right-3 top-1/2 transform -translate-y-1/2 w-6 h-6 rounded-md border shadow-sm transition-all flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
               :class="
                 darkMode
                   ? 'bg-gray-800 border-gray-600 text-gray-300 hover:text-white hover:bg-gray-700'
@@ -326,7 +328,7 @@
             <button
               type="button"
               @click="$emit('close-mobile-sidebar')"
-              class="ml-1 flex items-center justify-center h-10 w-10 rounded-full focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white"
+              class="ml-1 flex items-center justify-center h-10 w-10 rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 transition-colors"
             >
               <span class="sr-only">{{ t("admin.sidebar.closeMenu") }}</span>
               <IconClose size="lg" :class="darkMode ? 'text-white' : 'text-gray-600'" aria-hidden="true" />

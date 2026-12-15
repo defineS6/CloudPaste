@@ -1,13 +1,13 @@
 <!-- UploadModeSelector.vue - 上传模式选择器组件 -->
 <template>
-  <div class="mb-4 p-3 rounded-lg" :class="darkMode ? 'bg-gray-700/50' : 'bg-gray-100'">
+  <div class="mb-3 p-3 rounded-md border" :class="darkMode ? 'bg-gray-800/40 border-gray-700/80' : 'bg-gray-50/80 border-gray-200'">
     <!-- 标题和当前模式指示器 -->
-    <div class="flex items-center justify-between mb-3">
-      <span class="text-sm font-medium" :class="darkMode ? 'text-gray-300' : 'text-gray-700'">
+    <div class="flex items-center justify-between mb-2.5">
+      <span class="text-xs sm:text-sm font-medium" :class="darkMode ? 'text-gray-300' : 'text-gray-700'">
         {{ title }}
       </span>
       <span
-        class="text-xs px-2 py-1 rounded-full cursor-help"
+        class="text-xs px-2 py-0.5 rounded cursor-help"
         :class="currentModeClass"
         :title="currentModeTooltip"
       >

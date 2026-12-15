@@ -1,17 +1,18 @@
 <!-- AdvancedPluginsPanel.vue - 高级插件面板组件 -->
 <template>
-  <div class="mb-4">
+  <div class="mb-3">
     <button
+      type="button"
       @click="showAdvanced = !showAdvanced"
-      class="flex items-center justify-between w-full p-3 text-left rounded-lg transition-colors"
-      :class="darkMode ? 'bg-gray-700/50 hover:bg-gray-700/70' : 'bg-gray-100 hover:bg-gray-200'"
+      class="flex items-center justify-between w-full px-3 py-2 text-left rounded-md border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+      :class="darkMode ? 'bg-gray-800/40 border-gray-700/80 hover:bg-gray-800' : 'bg-gray-50/80 border-gray-200 hover:bg-gray-100/80'"
     >
-      <span class="text-sm font-medium" :class="darkMode ? 'text-gray-300' : 'text-gray-700'">
+      <span class="text-xs sm:text-sm font-medium" :class="darkMode ? 'text-gray-300' : 'text-gray-700'">
         {{ title }}
         <span
           v-if="enabledCount > 0"
-          class="ml-2 px-2 py-0.5 text-xs rounded-full"
-          :class="darkMode ? 'bg-blue-900/50 text-blue-300' : 'bg-blue-100 text-blue-700'"
+          class="ml-2 px-1.5 py-0.5 text-xs rounded tabular-nums"
+          :class="darkMode ? 'bg-primary-900/40 text-primary-300' : 'bg-primary-50 text-primary-700'"
         >
           {{ enabledCountText }}
         </span>
@@ -39,7 +40,7 @@
             type="checkbox"
             :checked="plugin.enabled"
             @change="$emit('toggle-plugin', plugin.key)"
-            class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded dark:bg-gray-700 dark:border-gray-600"
+            class="w-4 h-4 text-primary-600 bg-gray-100 border-gray-300 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:bg-gray-700 dark:border-gray-600"
           />
           <span class="ml-2 text-sm" :class="darkMode ? 'text-gray-300' : 'text-gray-700'">
             {{ plugin.label }}

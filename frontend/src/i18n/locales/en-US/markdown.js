@@ -24,6 +24,7 @@ export default {
       maxViewsPlaceholder: "Limit view count (0 for unlimited)",
       visibility: "Visibility",
       publicAccess: "Public",
+      privateAccess: "Private",
       publicAccessHelper: "When disabled, only admins and creators can access",
       createShare: "Create Share",
       creating: "Creating...",

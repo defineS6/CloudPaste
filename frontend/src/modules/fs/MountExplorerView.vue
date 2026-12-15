@@ -1,18 +1,19 @@
 <template>
-  <div class="mount-explorer-container mx-auto px-3 sm:px-6 flex-1 flex flex-col pt-6 sm:pt-8 w-full max-w-full sm:max-w-6xl">
-    <div class="header mb-4 border-b pb-2 flex justify-between items-center" :class="darkMode ? 'border-gray-800' : 'border-gray-100'">
-      <h2 class="text-xl font-semibold" :class="darkMode ? 'text-gray-100' : 'text-gray-900'">{{ $t("mount.title") }}</h2>
+  <div class="mount-explorer-container mx-auto px-3 sm:px-6 flex-1 flex flex-col pt-4 sm:pt-5 w-full max-w-full sm:max-w-6xl">
+    <div class="header mb-3 border-b pb-2.5 flex justify-between items-center gap-3" :class="darkMode ? 'border-gray-800' : 'border-gray-200'">
+      <h2 class="text-lg font-semibold tracking-tight" :class="darkMode ? 'text-gray-100' : 'text-gray-900'">{{ $t("mount.title") }}</h2>
 
       <!-- 右侧按钮组 -->
       <div class="flex items-center gap-2">
         <!-- 搜索按钮 -->
         <button
+          type="button"
           @click="handleOpenSearchModal"
-          class="flex items-center gap-2 px-3 py-1.5 rounded-md border transition-all duration-200 hover:shadow-sm"
+          class="flex items-center gap-2 px-3 py-1.5 rounded-md border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
           :class="
             darkMode
-              ? 'border-gray-600 bg-gray-800 hover:bg-gray-700 text-gray-300 hover:text-gray-200'
-              : 'border-gray-300 bg-white hover:bg-gray-50 text-gray-600 hover:text-gray-700'
+              ? 'border-gray-700 bg-gray-800 hover:bg-gray-700 text-gray-300 hover:text-gray-100'
+              : 'border-gray-200 bg-white hover:bg-gray-50 text-gray-600 hover:text-gray-900'
           "
           :title="$t('search.title')"
         >
@@ -20,14 +21,14 @@
           <IconSearch size="sm" class="w-4 h-4" aria-hidden="true" />
 
           <!-- 搜索文字（在小屏幕上隐藏） -->
-          <span class="hidden sm:inline text-sm text-gray-500" :class="darkMode ? 'text-gray-400' : 'text-gray-500'">
+          <span class="hidden sm:inline text-xs sm:text-sm" :class="darkMode ? 'text-gray-400' : 'text-gray-500'">
             {{ $t("search.placeholder") }}
           </span>
 
           <!-- 快捷键提示（在大屏幕上显示） -->
           <kbd
-            class="hidden lg:inline-flex items-center px-1.5 py-0.5 text-xs font-mono rounded border"
-            :class="darkMode ? 'bg-gray-700 border-gray-600 text-gray-300' : 'bg-gray-100 border-gray-300 text-gray-600'"
+            class="hidden lg:inline-flex items-center px-1.5 py-0.5 text-[11px] font-mono rounded border"
+            :class="darkMode ? 'bg-gray-700/70 border-gray-600 text-gray-300' : 'bg-gray-100 border-gray-200 text-gray-500'"
           >
             Ctrl K
           </kbd>
@@ -35,12 +36,13 @@
 
         <!-- 设置按钮 -->
         <button
+          type="button"
           @click="handleOpenSettingsDrawer"
-          class="p-2 rounded-md border transition-all duration-200 hover:shadow-sm"
+          class="p-1.5 rounded-md border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
           :class="
             darkMode
-              ? 'border-gray-600 bg-gray-800 hover:bg-gray-700 text-gray-300 hover:text-gray-200'
-              : 'border-gray-300 bg-white hover:bg-gray-50 text-gray-600 hover:text-gray-700'
+              ? 'border-gray-700 bg-gray-800 hover:bg-gray-700 text-gray-300 hover:text-gray-100'
+              : 'border-gray-200 bg-white hover:bg-gray-50 text-gray-600 hover:text-gray-900'
           "
           :title="$t('mount.settings.title')"
         >
@@ -65,24 +67,20 @@
       <DirectoryReadme v-if="!showFilePreview" position="top" :meta="directoryMeta" :dark-mode="darkMode" />
 
       <!-- 操作按钮 -->
-      <div v-if="!showFilePreview" class="mb-4">
-        <div class="px-1">
-          <FileOperations
+      <div v-if="!showFilePreview" class="mb-2.5">
+        <FileOperations
             :current-path="currentPath"
             :is-virtual="isVirtualDirectory"
             :dark-mode="darkMode"
             :view-mode="viewMode"
-            :selected-items="selectedItems"
             @create-folder="handleCreateFolder"
             @refresh="handleRefresh"
             @change-view-mode="handleViewModeChange"
             @openUploadModal="handleOpenUploadModal"
-            @openCopyModal="handleBatchCopy"
             @openTasksModal="handleOpenTasksModal"
             @task-created="handleTaskCreated"
             @show-message="handleShowMessage"
           />
-        </div>
       </div>
 
       <!-- 上传弹窗 -->
@@ -199,7 +197,7 @@
 
 
       <!-- 面包屑导航 -->
-      <div class="mb-4">
+      <div class="mb-2.5">
           <BreadcrumbNav
           :current-path="currentViewPath"
           :dark-mode="darkMode"
@@ -211,7 +209,7 @@
       </div>
 
       <!-- 内容区域 - 根据模式显示文件列表或文件预览 -->
-      <div class="mount-content bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 transition-colors duration-200">
+      <div class="mount-content bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700/80 transition-colors duration-150">
         <Transition name="fade-slide" mode="out-in" @before-enter="handleContentBeforeEnter">
           <!-- 文件列表模式 -->
           <div v-if="!showFilePreview" key="list">
@@ -396,7 +394,7 @@
       v-if="hasPermission"
       :dark-mode="darkMode"
       :can-write="!isVirtualDirectory"
-      :show-checkboxes="explorerSettings.showCheckboxes"
+      :show-checkboxes="explorerSettings.settings.showCheckboxes"
       @refresh="handleRefresh"
       @new-folder="handleCreateFolder"
       @upload="handleOpenUploadModal"

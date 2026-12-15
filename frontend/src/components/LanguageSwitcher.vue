@@ -1,34 +1,31 @@
 <template>
-  <button
-    type="button"
-    ref="buttonRef"
-    @click="toggleLanguageMenu"
-    :class="[
-      'p-2 rounded-full focus:outline-none transition-colors relative',
-      darkMode ? 'text-blue-300 hover:text-blue-200 hover:bg-gray-700' : 'text-gray-500 hover:text-gray-600 hover:bg-gray-100',
-    ]"
-    :aria-label="$t('language.toggle')"
-  >
-    <span class="sr-only">{{ $t("language.toggle") }}</span>
-    <IconTranslate />
-
-    <!-- 当前语言指示器 -->
-    <span class="absolute top-0 right-0 inline-flex items-center justify-center h-3 w-3 rounded-full bg-blue-500 text-xs text-white">
-      {{ currentLanguage === "zh-CN" ? "zh" : "en" }}
-    </span>
+  <div class="relative" ref="buttonRef">
+    <button
+      type="button"
+      @click="toggleLanguageMenu"
+      :class="[
+        'inline-flex items-center gap-1 px-2 py-1.5 rounded-md text-xs font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 transition-colors',
+        darkMode ? 'text-gray-300 hover:text-white hover:bg-gray-700' : 'text-gray-500 hover:text-gray-800 hover:bg-gray-100',
+      ]"
+      :aria-label="$t('language.toggle')"
+    >
+      <span class="sr-only">{{ $t("language.toggle") }}</span>
+      <IconTranslate size="sm" class="w-4 h-4" aria-hidden="true" />
+      <span class="uppercase tracking-wider">{{ currentLanguage === "zh-CN" ? "ZH" : "EN" }}</span>
+    </button>
 
     <!-- 语言选择下拉菜单 -->
     <div
       v-show="showLanguageMenu"
-      class="absolute right-0 mt-2 py-1 w-40 rounded-md shadow-lg z-10"
+      class="absolute right-0 mt-1.5 py-1 w-32 rounded-md shadow-lg z-50"
       :class="darkMode ? 'bg-gray-800 border border-gray-700' : 'bg-white border border-gray-200'"
     >
       <a
         href="#"
         @click.prevent="changeLanguage('zh-CN')"
-        class="block px-4 py-2 text-sm"
+        class="block px-3 py-1.5 text-sm"
         :class="[
-          currentLanguage === 'zh-CN' ? (darkMode ? 'bg-gray-700 text-white' : 'bg-gray-100 text-gray-900') : '',
+          currentLanguage === 'zh-CN' ? (darkMode ? 'bg-gray-700 text-white font-medium' : 'bg-gray-100 text-gray-900 font-medium') : '',
           darkMode ? 'text-gray-300 hover:bg-gray-700 hover:text-white' : 'text-gray-700 hover:bg-gray-100 hover:text-gray-900',
         ]"
       >
@@ -37,16 +34,16 @@
       <a
         href="#"
         @click.prevent="changeLanguage('en-US')"
-        class="block px-4 py-2 text-sm"
+        class="block px-3 py-1.5 text-sm"
         :class="[
-          currentLanguage === 'en-US' ? (darkMode ? 'bg-gray-700 text-white' : 'bg-gray-100 text-gray-900') : '',
+          currentLanguage === 'en-US' ? (darkMode ? 'bg-gray-700 text-white font-medium' : 'bg-gray-100 text-gray-900 font-medium') : '',
           darkMode ? 'text-gray-300 hover:bg-gray-700 hover:text-white' : 'text-gray-700 hover:bg-gray-100 hover:text-gray-900',
         ]"
       >
         {{ $t("language.en") }}
       </a>
     </div>
-  </button>
+  </div>
 </template>
 
 <script setup>
@@ -63,7 +60,7 @@ const props = defineProps({
   },
 });
 
-const { locale, t } = useI18n();
+const { locale } = useI18n();
 const buttonRef = ref(null);
 const showLanguageMenu = ref(false);
 const currentLanguage = computed(() => locale.value);

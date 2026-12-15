@@ -140,21 +140,26 @@ const isDev = import.meta.env.DEV;
 
 <template>
   <div :class="['app-container min-h-[100dvh] transition-colors duration-200', isDarkMode ? 'bg-custom-bg-900 text-custom-text-dark' : 'bg-custom-bg-50 text-custom-text']">
-    <header :class="['sticky top-0 z-50 shadow-sm transition-colors', isDarkMode ? 'bg-custom-surface-dark' : 'bg-custom-surface']">
+    <header :class="['sticky top-0 z-50 border-b transition-colors', isDarkMode ? 'bg-custom-surface-dark border-gray-800' : 'bg-custom-surface border-gray-200']">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex justify-between h-16">
-          <div class="flex">
+        <div class="flex justify-between h-14">
+          <div class="flex items-center">
             <div class="flex-shrink-0 flex items-center">
-              <h1 class="text-xl font-bold">{{ siteConfigStore.siteTitle || $t("app.title") }}</h1>
+              <h1 class="text-lg font-semibold tracking-tight">{{ siteConfigStore.siteTitle || $t("app.title") }}</h1>
             </div>
-            <nav class="hidden sm:ml-6 sm:flex sm:space-x-8">
+            <nav class="hidden sm:ml-6 sm:flex sm:items-center sm:space-x-1">
               <router-link
                 to="/"
                 v-if="canShowHomeEntry"
                 :class="[
-                  activePage === 'home' ? 'border-primary-500 text-current' : 'border-transparent hover:border-gray-300',
-                  'inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium transition-colors duration-200',
-                  activePage !== 'home' && isDarkMode ? 'text-gray-300 hover:text-gray-100' : activePage !== 'home' ? 'text-gray-500 hover:text-gray-700' : '',
+                  'px-3 py-1.5 rounded-md text-sm font-medium transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500',
+                  activePage === 'home'
+                    ? isDarkMode
+                      ? 'bg-gray-700/80 text-white'
+                      : 'bg-gray-100 text-gray-900'
+                    : isDarkMode
+                    ? 'text-gray-300 hover:text-white hover:bg-gray-700/50'
+                    : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100/70',
                 ]"
               >
                 {{ $t("nav.home") }}
@@ -163,9 +168,14 @@ const isDev = import.meta.env.DEV;
                 to="/upload"
                 v-if="canShowUploadEntry"
                 :class="[
-                  activePage === 'upload' ? 'border-primary-500 text-current' : 'border-transparent hover:border-gray-300',
-                  'inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium transition-colors duration-200',
-                  activePage !== 'upload' && isDarkMode ? 'text-gray-300 hover:text-gray-100' : activePage !== 'upload' ? 'text-gray-500 hover:text-gray-700' : '',
+                  'px-3 py-1.5 rounded-md text-sm font-medium transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500',
+                  activePage === 'upload'
+                    ? isDarkMode
+                      ? 'bg-gray-700/80 text-white'
+                      : 'bg-gray-100 text-gray-900'
+                    : isDarkMode
+                    ? 'text-gray-300 hover:text-white hover:bg-gray-700/50'
+                    : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100/70',
                 ]"
               >
                 {{ $t("nav.upload") }}
@@ -174,9 +184,14 @@ const isDev = import.meta.env.DEV;
                 to="/mount-explorer"
                 v-if="canShowMountEntry"
                 :class="[
-                  activePage === 'mount-explorer' ? 'border-primary-500 text-current' : 'border-transparent hover:border-gray-300',
-                  'inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium transition-colors duration-200',
-                  activePage !== 'mount-explorer' && isDarkMode ? 'text-gray-300 hover:text-gray-100' : activePage !== 'mount-explorer' ? 'text-gray-500 hover:text-gray-700' : '',
+                  'px-3 py-1.5 rounded-md text-sm font-medium transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500',
+                  activePage === 'mount-explorer'
+                    ? isDarkMode
+                      ? 'bg-gray-700/80 text-white'
+                      : 'bg-gray-100 text-gray-900'
+                    : isDarkMode
+                    ? 'text-gray-300 hover:text-white hover:bg-gray-700/50'
+                    : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100/70',
                 ]"
               >
                 {{ $t("nav.mountExplorer") }}
@@ -184,23 +199,28 @@ const isDev = import.meta.env.DEV;
               <router-link
                 to="/admin"
                 :class="[
-                  activePage === 'admin' ? 'border-primary-500 text-current' : 'border-transparent hover:border-gray-300',
-                  'inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium transition-colors duration-200',
-                  activePage !== 'admin' && isDarkMode ? 'text-gray-300 hover:text-gray-100' : activePage !== 'admin' ? 'text-gray-500 hover:text-gray-700' : '',
+                  'px-3 py-1.5 rounded-md text-sm font-medium transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500',
+                  activePage === 'admin'
+                    ? isDarkMode
+                      ? 'bg-gray-700/80 text-white'
+                      : 'bg-gray-100 text-gray-900'
+                    : isDarkMode
+                    ? 'text-gray-300 hover:text-white hover:bg-gray-700/50'
+                    : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100/70',
                 ]"
               >
                 {{ $t("nav.admin") }}
               </router-link>
             </nav>
           </div>
-          <div class="hidden sm:ml-6 sm:flex sm:items-center space-x-2">
+          <div class="hidden sm:ml-6 sm:flex sm:items-center space-x-1.5">
             <a
               :href="githubUrl"
               target="_blank"
               rel="noopener noreferrer"
               :class="[
-                'p-2 rounded-full focus:outline-none transition-colors',
-                isDarkMode ? 'text-gray-300 hover:text-white hover:bg-gray-700' : 'text-gray-500 hover:text-gray-700 hover:bg-gray-100',
+                'p-2 rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 transition-colors',
+                isDarkMode ? 'text-gray-300 hover:text-white hover:bg-gray-700' : 'text-gray-500 hover:text-gray-800 hover:bg-gray-100',
               ]"
               aria-label="GitHub"
               title="GitHub"
@@ -213,8 +233,8 @@ const isDev = import.meta.env.DEV;
               type="button"
               @click="openAnnouncement"
               :class="[
-                'relative p-2 rounded-full focus:outline-none transition-colors',
-                isDarkMode ? 'text-gray-300 hover:text-white hover:bg-gray-700' : 'text-gray-500 hover:text-gray-700 hover:bg-gray-100',
+                'relative p-2 rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 transition-colors',
+                isDarkMode ? 'text-gray-300 hover:text-white hover:bg-gray-700' : 'text-gray-500 hover:text-gray-800 hover:bg-gray-100',
               ]"
               :aria-label="$t('announcement.title')"
               :title="$t('announcement.title')"
@@ -222,8 +242,7 @@ const isDev = import.meta.env.DEV;
               <IconBell size="md" aria-hidden="true" />
               <span
                 v-if="hasUnseenAnnouncement"
-                class="absolute top-1 right-1 w-2 h-2 rounded-full bg-red-500 ring-2"
-                :class="isDarkMode ? 'ring-gray-800' : 'ring-white'"
+                class="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-red-500"
                 aria-hidden="true"
               ></span>
             </button>
@@ -234,8 +253,8 @@ const isDev = import.meta.env.DEV;
               type="button"
               @click="toggleThemeMode"
               :class="[
-                'p-2 rounded-full focus:outline-none transition-colors mr-2',
-                isDarkMode ? 'text-yellow-300 hover:text-yellow-200 hover:bg-gray-700' : 'text-gray-400 hover:text-gray-500 hover:bg-gray-100',
+                'p-2 rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 transition-colors',
+                isDarkMode ? 'text-yellow-300 hover:text-yellow-200 hover:bg-gray-700' : 'text-gray-500 hover:text-gray-800 hover:bg-gray-100',
               ]"
             >
               <span class="sr-only">{{ $t("theme.toggle") }}</span>
@@ -246,14 +265,14 @@ const isDev = import.meta.env.DEV;
           </div>
 
           <!-- 移动端菜单按钮 -->
-          <div class="flex items-center sm:hidden">
+          <div class="flex items-center sm:hidden space-x-1">
             <a
               :href="githubUrl"
               target="_blank"
               rel="noopener noreferrer"
               :class="[
-                'p-2 rounded-full focus:outline-none transition-colors mr-2',
-                isDarkMode ? 'text-gray-300 hover:text-white hover:bg-gray-700' : 'text-gray-500 hover:text-gray-700 hover:bg-gray-100',
+                'p-2 rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 transition-colors',
+                isDarkMode ? 'text-gray-300 hover:text-white hover:bg-gray-700' : 'text-gray-500 hover:text-gray-800 hover:bg-gray-100',
               ]"
               aria-label="GitHub"
               title="GitHub"
@@ -266,8 +285,8 @@ const isDev = import.meta.env.DEV;
               type="button"
               @click="openAnnouncement"
               :class="[
-                'relative p-2 rounded-full focus:outline-none transition-colors mr-2',
-                isDarkMode ? 'text-gray-300 hover:text-white hover:bg-gray-700' : 'text-gray-500 hover:text-gray-700 hover:bg-gray-100',
+                'relative p-2 rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 transition-colors',
+                isDarkMode ? 'text-gray-300 hover:text-white hover:bg-gray-700' : 'text-gray-500 hover:text-gray-800 hover:bg-gray-100',
               ]"
               :aria-label="$t('announcement.title')"
               :title="$t('announcement.title')"
@@ -275,20 +294,19 @@ const isDev = import.meta.env.DEV;
               <IconBell size="md" aria-hidden="true" />
               <span
                 v-if="hasUnseenAnnouncement"
-                class="absolute top-1 right-1 w-2 h-2 rounded-full bg-red-500 ring-2"
-                :class="isDarkMode ? 'ring-gray-800' : 'ring-white'"
+                class="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-red-500"
                 aria-hidden="true"
               ></span>
             </button>
 
-            <LanguageSwitcher :darkMode="isDarkMode" class="mr-2" />
+            <LanguageSwitcher :darkMode="isDarkMode" />
 
             <button
               type="button"
               @click="toggleThemeMode"
               :class="[
-                'p-2 rounded-full focus:outline-none transition-colors mr-2',
-                isDarkMode ? 'text-yellow-300 hover:text-yellow-200 hover:bg-gray-700' : 'text-gray-400 hover:text-gray-500 hover:bg-gray-100',
+                'p-2 rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 transition-colors',
+                isDarkMode ? 'text-yellow-300 hover:text-yellow-200 hover:bg-gray-700' : 'text-gray-500 hover:text-gray-800 hover:bg-gray-100',
               ]"
               :aria-label="$t('theme.toggle')"
             >
@@ -301,14 +319,14 @@ const isDev = import.meta.env.DEV;
               type="button"
               @click="toggleMobileMenu"
               :class="[
-                'inline-flex items-center justify-center p-2 rounded-full focus:outline-none transition-all duration-200',
+                'inline-flex items-center justify-center p-2 rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 transition-colors duration-150',
                 isMobileMenuOpen
                   ? isDarkMode
                     ? 'bg-gray-700 text-white'
                     : 'bg-gray-200 text-gray-900'
                   : isDarkMode
                   ? 'text-gray-300 hover:text-white hover:bg-gray-700'
-                  : 'text-gray-500 hover:text-gray-700 hover:bg-gray-100',
+                  : 'text-gray-500 hover:text-gray-800 hover:bg-gray-100',
               ]"
               :aria-expanded="isMobileMenuOpen"
               :aria-label="$t('nav.menu')"

@@ -1,13 +1,13 @@
 <template>
   <!-- 移动端顶部栏 - 混合导航模式下位于全局header下方 -->
-  <div class="md:hidden sticky top-16 left-0 right-0 z-40 border-b px-4 py-3 flex items-center" :class="darkMode ? 'bg-gray-800 border-gray-700' : 'bg-white border-gray-200'">
+  <div class="md:hidden sticky top-14 left-0 right-0 z-30 border-b px-4 py-2.5 flex items-center" :class="darkMode ? 'bg-gray-800 border-gray-700' : 'bg-white border-gray-200'">
     <button
       type="button"
       @click="$emit('toggle-mobile-sidebar')"
-      class="h-10 w-10 inline-flex items-center justify-center rounded-md focus:outline-none"
+      class="h-10 w-10 inline-flex items-center justify-center rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 transition-colors"
       :class="darkMode ? 'text-gray-300 hover:text-white' : 'text-gray-500 hover:text-gray-900'"
     >
-      <span class="sr-only">打开菜单</span>
+      <span class="sr-only">{{ t("admin.sidebar.openMenu") }}</span>
       <IconHamburger size="lg" aria-hidden="true" />
     </button>
     <h1 class="ml-3 text-lg font-medium" :class="darkMode ? 'text-white' : 'text-gray-900'">
@@ -48,16 +48,32 @@ const currentPageTitle = computed(() => {
       return t("pageTitle.adminModules.storageConfig");
     case "AdminMountManagement":
       return t("pageTitle.adminModules.mountManagement");
+    case "AdminFsMetaManagement":
+      return t("pageTitle.adminModules.fsMetaManagement");
+    case "AdminFsIndexManagement":
+      return t("admin.sidebar.fsIndexManagement");
+    case "AdminScheduledJobs":
+    case "AdminScheduledJobCreate":
+    case "AdminScheduledJobEdit":
+      return t("admin.sidebar.scheduledJobs");
+    case "AdminTasks":
+      return t("pageTitle.adminModules.tasks");
     case "AdminKeyManagement":
       return t("pageTitle.adminModules.keyManagement");
+    case "AdminBackup":
+      return t("pageTitle.adminModules.backup");
     case "AdminGlobalSettings":
       return t("pageTitle.adminModules.globalSettings");
+    case "AdminPreviewSettings":
+      return t("pageTitle.adminModules.previewSettings");
     case "AdminAccountSettings":
       return t("pageTitle.adminModules.accountSettings");
     case "AdminAccountManagement":
       return t("pageTitle.adminModules.accountSettings");
     case "AdminWebDAVSettings":
       return t("pageTitle.adminModules.webdavSettings");
+    case "AdminSiteSettings":
+      return t("pageTitle.adminModules.siteSettings");
     default:
       return t("nav.admin");
   }

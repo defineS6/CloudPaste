@@ -2,13 +2,22 @@
   <div>
     <!-- 文件篮按钮 -->
     <button
+      type="button"
       @click="toggleBasket"
-      class="relative inline-flex items-center justify-center p-2 sm:px-4 sm:py-1.5 rounded-md sm:rounded-full transition-all duration-200 text-xs sm:text-sm font-medium shadow-sm hover:shadow-md active:scale-95"
-      :class="darkMode ? 'bg-primary-600/90 hover:bg-primary-600 text-white' : 'bg-white hover:bg-gray-50 text-gray-700 border border-gray-200'"
+      class="relative inline-flex items-center justify-center p-2 sm:px-3 sm:py-1.5 rounded-md border transition-colors duration-150 text-xs sm:text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+      :class="
+        hasCollection
+          ? darkMode
+            ? 'bg-primary-900/30 border-primary-700 text-primary-300 hover:bg-primary-900/50'
+            : 'bg-primary-50 border-primary-200 text-primary-700 hover:bg-primary-100/70'
+          : darkMode
+          ? 'bg-gray-800 border-gray-700 hover:bg-gray-700 text-gray-200'
+          : 'bg-white border-gray-200 hover:bg-gray-50 text-gray-700'
+      "
       :title="basketTitle"
     >
       <!-- 文件篮图标 -->
-      <IconShoppingCart size="sm" class="w-4 h-4 mr-1 sm:mr-1.5" aria-hidden="true" />
+      <IconShoppingCart size="sm" class="w-4 h-4 sm:mr-1.5" aria-hidden="true" />
 
       <!-- 按钮文本 -->
       <span class="whitespace-nowrap hidden sm:inline">{{ basketButtonText }}</span>

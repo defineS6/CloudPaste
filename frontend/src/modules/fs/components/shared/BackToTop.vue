@@ -4,8 +4,9 @@
     <Transition name="fade-scale">
       <button
         v-if="isVisible"
+        type="button"
         @click="scrollToTop"
-        class="fixed bottom-4 right-16 z-40 p-2.5 rounded-full shadow-lg transition-all duration-200"
+        class="fixed bottom-4 right-16 md:right-4 z-40 p-2.5 rounded-lg shadow-sm transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
         :class="darkMode 
           ? 'bg-gray-700 hover:bg-gray-600 text-gray-300 hover:text-gray-100' 
           : 'bg-white hover:bg-gray-50 text-gray-600 hover:text-gray-900 border border-gray-200'"

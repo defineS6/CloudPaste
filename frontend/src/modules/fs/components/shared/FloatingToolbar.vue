@@ -1,8 +1,8 @@
 <template>
-  <!-- Speed Dial 浮动工具栏 - Glassmorphism 风格 -->
+  <!-- Speed Dial 浮动工具栏：仅移动端显示，桌面端由顶部 FileOperations 统一承担，避免右侧遮挡列表内容 -->
   <Teleport to="body">
     <div
-      class="fixed z-50 right-4 bottom-4 group"
+      class="md:hidden fixed z-50 right-4 bottom-4 group"
       @mouseenter="handleMouseEnter"
       @mouseleave="handleMouseLeave"
     >
@@ -94,11 +94,11 @@
         </div>
       </Transition>
 
-      <!-- 主触发按钮 - 简洁优雅设计 -->
+      <!-- 主触发按钮 -->
       <button
         type="button"
         @click="toggleExpand"
-        class="speed-dial-trigger flex items-center justify-center w-10 h-10 rounded-full transition-all duration-200 focus:outline-none"
+        class="speed-dial-trigger flex items-center justify-center w-10 h-10 rounded-lg transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
         :class="triggerButtonClass"
         :aria-expanded="isExpanded"
         :aria-label="t('mount.toolbar.more')"
@@ -137,7 +137,7 @@ const SpeedDialItem = (props, { slots, emit }) => {
   const wrapperClass = 'relative group/item'
   
   // 按钮尺寸：40px (w-10 h-10)，与主按钮一致
-  const baseClass = 'speed-dial-item flex items-center justify-center w-10 h-10 rounded-full transition-all cursor-pointer'
+  const baseClass = 'speed-dial-item flex items-center justify-center w-10 h-10 rounded-lg transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500'
   
   // 简洁风格：白色/深色背景 + 细边框
   const colorClass = props.darkMode
@@ -148,8 +148,8 @@ const SpeedDialItem = (props, { slots, emit }) => {
       ? 'bg-primary-500 text-white hover:bg-primary-600'
       : 'bg-white text-gray-600 border border-gray-200 hover:bg-gray-50 hover:text-gray-800'
   
-  // 阴影
-  const shadowClass = 'shadow-lg'
+  // 轻阴影
+  const shadowClass = 'shadow-sm'
   
   // Stagger 动画延迟
   const style = {

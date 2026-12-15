@@ -3,7 +3,7 @@
     <!-- 列表视图的表头 -->
     <div
       v-if="viewMode === 'list'"
-      class="grid items-center gap-3 py-2 px-3 mx-1 border-b sticky top-16 z-10 backdrop-blur-md rounded-t-xl transition-colors duration-200"
+      class="grid items-center gap-3 py-2 px-3 border-b sticky top-14 z-10 backdrop-blur-md rounded-t-lg transition-colors duration-150"
       :class="[
         darkMode ? 'bg-gray-800/80 border-gray-700' : 'bg-white/80 border-gray-200',
         headerGridClass,
@@ -195,7 +195,7 @@
             <button
               v-if="!item.isDirectory"
               @click.stop="handleDownload(item)"
-              class="p-1 sm:p-1 rounded-full"
+              class="p-1 sm:p-1 rounded"
               :class="darkMode ? 'hover:bg-gray-600 text-gray-300' : 'hover:bg-gray-200 text-gray-600'"
             >
               <IconDownload class="w-3.5 h-3.5 sm:w-4 sm:h-4" aria-hidden="true" />
@@ -205,7 +205,7 @@
             <button
               v-if="!item.isDirectory"
               @click.stop="handleGetLink(item)"
-              class="p-1 sm:p-1 rounded-full"
+              class="p-1 sm:p-1 rounded"
               :class="darkMode ? 'hover:bg-gray-600 text-gray-300' : 'hover:bg-gray-200 text-gray-600'"
             >
               <IconLink class="w-3.5 h-3.5 sm:w-4 sm:h-4" aria-hidden="true" />
@@ -215,14 +215,14 @@
             <button
               v-if="!item.isDirectory"
               @click.stop="handleRename(item)"
-              class="p-1 sm:p-1 rounded-full"
+              class="p-1 sm:p-1 rounded"
               :class="darkMode ? 'hover:bg-gray-600 text-gray-300' : 'hover:bg-gray-200 text-gray-600'"
             >
               <IconRename class="w-3.5 h-3.5 sm:w-4 sm:h-4" aria-hidden="true" />
             </button>
 
             <!-- 删除按钮 -->
-            <button @click.stop="handleDelete(item)" class="p-1 sm:p-1 rounded-full" :class="darkMode ? 'hover:bg-gray-600 text-gray-300' : 'hover:bg-gray-200 text-gray-600'">
+            <button @click.stop="handleDelete(item)" class="p-1 sm:p-1 rounded" :class="darkMode ? 'hover:bg-gray-600 text-gray-300' : 'hover:bg-gray-200 text-gray-600'">
               <IconDelete class="w-3.5 h-3.5 sm:w-4 sm:h-4" aria-hidden="true" />
             </button>
           </div>

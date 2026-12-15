@@ -19,14 +19,14 @@ export const spacing = {
   '12': '48px',
 }
 
-// 圆角
+// 圆角（克制收紧阶梯，避免大圆角与卡片比例失衡）
 export const radius = {
   none: '0',
   sm: '4px',
-  md: '8px',
-  lg: '12px',
-  xl: '16px',
-  '2xl': '24px',
+  md: '6px',
+  lg: '8px',
+  xl: '10px',
+  '2xl': '12px',
   full: '9999px',
 }
 

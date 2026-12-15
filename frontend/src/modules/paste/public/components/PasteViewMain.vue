@@ -58,6 +58,12 @@ let mounted = false; // 组件是否已挂载
 const previewRef = ref(null); // 预览组件引用
 const editContent = ref(""); // 编辑内容
 
+// 计算剩余可查看次数，防止未返回 views 时出现 NaN 或负值
+const remainingViews = computed(() => {
+  if (!paste.value?.max_views) return 0;
+  return Math.max(0, paste.value.max_views - (paste.value.views ?? 0));
+});
+
 // 视图模式设置
 const viewMode = ref("preview"); // 'preview', 'outline', 'edit'
 // 纯文本模式标志 - 控制是否显示为纯文本而非渲染的Markdown
@@ -583,24 +589,24 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="paste-view max-w-6xl mx-auto px-3 sm:px-6 flex-1 flex flex-col pt-6 sm:pt-8">
-    <div class="mb-6">
-      <!-- 将原来的大标题替换为更简洁的面包屑样式导航 -->
-      <div class="py-3 text-sm text-gray-500 dark:text-gray-400 border-b border-gray-200 dark:border-gray-700 mb-4">
-        <a href="/" class="hover:text-primary-600 dark:hover:text-primary-400">首页</a>
-        <span class="mx-2">/</span>
+  <div class="paste-view w-full max-w-6xl mx-auto px-3 sm:px-6 flex-1 flex flex-col pt-4 sm:pt-5">
+    <div class="mb-4">
+      <!-- 面包屑导航 -->
+      <div class="pb-2.5 text-xs sm:text-sm text-gray-500 dark:text-gray-400 border-b border-gray-200 dark:border-gray-800 mb-3 flex items-center">
+        <a href="/" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">首页</a>
+        <span class="mx-2 text-gray-300 dark:text-gray-700">/</span>
         <span class="text-gray-700 dark:text-gray-300">文本分享</span>
       </div>
 
       <!-- 标题与可见性信息 - 仅在非密码保护状态下显示 -->
       <div v-if="paste && !needPassword" class="mb-3">
         <div class="flex items-center flex-wrap gap-2">
-          <h1 class="text-xl sm:text-2xl font-semibold text-gray-900 dark:text-white">
+          <h1 class="text-lg sm:text-xl font-semibold tracking-tight text-gray-900 dark:text-white">
             {{ paste.title || paste.slug || '未命名文本' }}
           </h1>
           <span
             v-if="paste.is_public === false"
-            class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-700 dark:bg-gray-700 dark:text-gray-200"
+            class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300 border border-gray-200 dark:border-gray-700"
           >
             <IconUser size="xs" class="h-3.5 w-3.5 mr-1" />
             仅内部可见
@@ -620,7 +626,7 @@ onBeforeUnmount(() => {
         <p class="text-lg mb-6 text-gray-600 dark:text-gray-300">{{ error }}</p>
         <a
           href="/"
-          class="inline-flex items-center justify-center px-4 py-2 border border-transparent rounded-md shadow-sm text-base font-medium text-white bg-blue-600 hover:bg-blue-700"
+          class="btn-primary inline-flex items-center justify-center"
         >
           返回首页
         </a>
@@ -628,7 +634,7 @@ onBeforeUnmount(() => {
 
       <!-- 密码输入区域 - 用于访问受密码保护的内容 -->
       <div v-else-if="needPassword" class="py-6 px-4 flex justify-center">
-        <div class="max-w-sm w-full p-5 border rounded-lg shadow-sm" :class="darkMode ? 'bg-gray-800 border-gray-700' : 'bg-white border-gray-200'">
+        <div class="max-w-sm w-full p-5 border rounded-lg" :class="darkMode ? 'bg-gray-800 border-gray-700' : 'bg-white border-gray-200'">
           <h3 class="text-lg font-medium mb-4" :class="darkMode ? 'text-white' : 'text-gray-900'">此内容需要密码访问</h3>
           <p class="mb-4 text-sm" :class="darkMode ? 'text-gray-300' : 'text-gray-600'">此文本分享已被密码保护，请输入密码查看内容</p>
 
@@ -641,17 +647,16 @@ onBeforeUnmount(() => {
                 autocomplete="current-password"
                 v-model="passwordInput"
                 @keyup.enter="submitPassword"
-                class="block w-full px-3 py-2 rounded-md shadow-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 password-input"
-                :class="darkMode ? 'bg-gray-700 border-gray-600 text-white focus:ring-offset-gray-800' : 'border-gray-300 text-gray-900 focus:ring-offset-white'"
+                class="form-input pr-10 password-input"
                 placeholder="请输入密码"
               />
               <button
                 type="button"
                 @click="togglePasswordVisibility"
-                class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-600 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-300"
+                class="absolute right-2.5 top-1/2 transform -translate-y-1/2 p-1 rounded text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
               >
-                <IconEyeOff v-if="showPassword" size="md" class="h-5 w-5" />
-                <IconEye v-else size="md" class="h-5 w-5" />
+                <IconEyeOff v-if="showPassword" size="md" class="h-4 w-4" />
+                <IconEye v-else size="md" class="h-4 w-4" />
               </button>
             </div>
             <!-- 显示密码错误消息 -->
@@ -659,9 +664,9 @@ onBeforeUnmount(() => {
           </div>
 
           <button
+            type="button"
             @click="submitPassword"
-            class="w-full px-4 py-2 text-sm font-medium text-white bg-primary-600 rounded-md hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500"
-            :class="darkMode ? 'focus:ring-offset-gray-800' : 'focus:ring-offset-white'"
+            class="btn-primary w-full"
           >
             提交
           </button>
@@ -674,37 +679,36 @@ onBeforeUnmount(() => {
       </div>
 
       <!-- 文本内容显示区域 - 主要内容容器 -->
-      <div v-if="paste && !needPassword && !(error && !error.includes('成功') && !needPassword)" class="mt-6">
-        <!-- 元信息显示区域 - 显示过期时间和剩余查看次数 -->
-        <div class="mb-6 p-5 border rounded-lg" :class="darkMode ? 'bg-gray-800 border-gray-700' : 'bg-white border-gray-200'">
-          <div class="grid grid-cols-1 gap-4 text-sm">
-            <div v-if="paste.expires_at">
-              <span :class="darkMode ? 'text-gray-400' : 'text-gray-500'">过期时间:</span>
-              <span class="ml-2" :class="[darkMode ? 'text-white' : 'text-gray-900', isExpired(paste.expires_at) ? 'text-red-500' : '']">{{ formatExpiry(paste.expires_at) }}</span>
-            </div>
-            <div v-if="paste.max_views">
-              <span :class="darkMode ? 'text-gray-400' : 'text-gray-500'">剩余查看次数:</span>
-              <span
-                class="ml-2"
-                :class="[
-                  darkMode ? 'text-white' : 'text-gray-900',
-                  paste.max_views - paste.views <= 5 ? 'text-amber-500' : '',
-                  paste.max_views - paste.views <= 1 ? 'text-red-500' : '',
-                ]"
-              >
-                {{ paste.max_views - paste.views }}
-              </span>
-            </div>
+      <div v-if="paste && !needPassword && !(error && !error.includes('成功') && !needPassword)" class="mt-3">
+        <!-- 元信息条：仅当实际设置了过期时间或限制次数时才渲染，避免空容器占位 -->
+        <div
+          v-if="paste.expires_at || paste.max_views"
+          class="mb-3 px-3.5 py-2 border rounded-md flex flex-wrap items-center gap-x-5 gap-y-1 text-xs sm:text-sm tabular-nums"
+          :class="darkMode ? 'bg-gray-800/60 border-gray-800' : 'bg-gray-50 border-gray-200'"
+        >
+          <div v-if="paste.expires_at">
+            <span :class="darkMode ? 'text-gray-400' : 'text-gray-500'">过期时间:</span>
+            <span class="ml-1.5 font-medium" :class="[darkMode ? 'text-white' : 'text-gray-900', isExpired(paste.expires_at) ? 'text-red-500' : '']">{{ formatExpiry(paste.expires_at) }}</span>
+          </div>
+          <div v-if="paste.max_views">
+            <span :class="darkMode ? 'text-gray-400' : 'text-gray-500'">剩余查看次数:</span>
+            <span
+              class="ml-1.5 font-medium"
+              :class="remainingViews <= 1 ? 'text-red-500' : remainingViews <= 5 ? 'text-amber-500' : darkMode ? 'text-white' : 'text-gray-900'"
+            >
+              {{ remainingViews }}
+            </span>
           </div>
         </div>
 
         <!-- 视图模式切换和操作按钮区域 -->
-        <div class="mb-4 flex items-center justify-between flex-wrap gap-2">
+        <div class="mb-3 flex items-center justify-between flex-wrap gap-2">
           <!-- 视图模式切换按钮组 - 在编辑模式下隐藏 -->
           <div v-if="viewMode !== 'edit'" class="flex border rounded-md overflow-hidden" :class="darkMode ? 'border-gray-700' : 'border-gray-200'">
             <button
+              type="button"
               @click="switchViewMode('preview')"
-              class="px-3 py-1.5 text-sm font-medium"
+              class="px-3 py-1.5 text-xs sm:text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
               :class="[
                 viewMode === 'preview'
                   ? darkMode
@@ -712,53 +716,59 @@ onBeforeUnmount(() => {
                     : 'bg-gray-100 text-gray-900'
                   : darkMode
                   ? 'bg-gray-800 text-gray-300 hover:bg-gray-700'
-                  : 'bg-white text-gray-700 hover:bg-gray-50',
+                  : 'bg-white text-gray-600 hover:bg-gray-50',
               ]"
             >
               预览
             </button>
             <button
+              type="button"
               @click="switchViewMode('outline')"
-              class="px-3 py-1.5 text-sm font-medium"
+              class="px-3 py-1.5 text-xs sm:text-sm font-medium border-l focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
               :class="[
+                darkMode ? 'border-gray-700' : 'border-gray-200',
                 viewMode === 'outline'
                   ? darkMode
                     ? 'bg-gray-700 text-white'
                     : 'bg-gray-100 text-gray-900'
                   : darkMode
                   ? 'bg-gray-800 text-gray-300 hover:bg-gray-700'
-                  : 'bg-white text-gray-700 hover:bg-gray-50',
+                  : 'bg-white text-gray-600 hover:bg-gray-50',
               ]"
             >
               大纲
             </button>
             <!-- 纯文本/Markdown切换按钮组 -->
             <button
+              type="button"
               @click="toggleTextMode(false)"
-              class="px-3 py-1.5 text-sm font-medium"
+              class="px-2.5 py-1.5 text-xs sm:text-sm font-medium border-l focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
               :class="[
+                darkMode ? 'border-gray-700' : 'border-gray-200',
                 !isPlainTextMode
                   ? darkMode
                     ? 'bg-gray-700 text-white'
                     : 'bg-gray-100 text-gray-900'
                   : darkMode
                   ? 'bg-gray-800 text-gray-300 hover:bg-gray-700'
-                  : 'bg-white text-gray-700 hover:bg-gray-50',
+                  : 'bg-white text-gray-600 hover:bg-gray-50',
               ]"
             >
               MD
             </button>
             <button
+              type="button"
               @click="toggleTextMode(true)"
-              class="px-3 py-1.5 text-sm font-medium"
+              class="px-2.5 py-1.5 text-xs sm:text-sm font-medium border-l focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
               :class="[
+                darkMode ? 'border-gray-700' : 'border-gray-200',
                 isPlainTextMode
                   ? darkMode
                     ? 'bg-gray-700 text-white'
                     : 'bg-gray-100 text-gray-900'
                   : darkMode
                   ? 'bg-gray-800 text-gray-300 hover:bg-gray-700'
-                  : 'bg-white text-gray-700 hover:bg-gray-50',
+                  : 'bg-white text-gray-600 hover:bg-gray-50',
               ]"
             >
               TXT
@@ -772,9 +782,10 @@ onBeforeUnmount(() => {
             <!-- 复制内容按钮 -->
             <button
               v-if="paste && paste.content"
+              type="button"
               @click="copyContentToClipboard"
-              class="px-4 py-1.5 text-sm font-medium border rounded-md"
-              :class="darkMode ? 'border-gray-600 text-gray-300 hover:bg-gray-800' : 'border-gray-300 text-gray-700 hover:bg-gray-50'"
+              class="px-3 py-1.5 text-xs sm:text-sm font-medium border rounded-md transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+              :class="darkMode ? 'border-gray-700 bg-gray-800 text-gray-200 hover:bg-gray-700' : 'border-gray-200 bg-white text-gray-700 hover:bg-gray-50'"
             >
               复制内容
             </button>
@@ -782,9 +793,10 @@ onBeforeUnmount(() => {
             <!-- 复制原始链接按钮 -->
             <button
               v-if="paste && paste.slug"
+              type="button"
               @click="copyRawLink"
-              class="px-4 py-1.5 text-sm font-medium border rounded-md"
-              :class="darkMode ? 'border-gray-600 text-gray-300 hover:bg-gray-800' : 'border-gray-300 text-gray-700 hover:bg-gray-50'"
+              class="px-3 py-1.5 text-xs sm:text-sm font-medium border rounded-md transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+              :class="darkMode ? 'border-gray-700 bg-gray-800 text-gray-200 hover:bg-gray-700' : 'border-gray-200 bg-white text-gray-700 hover:bg-gray-50'"
             >
               raw
             </button>
@@ -792,9 +804,10 @@ onBeforeUnmount(() => {
             <!-- 编辑按钮 - 管理员和有权限的API密钥创建者可见 -->
             <button
               v-if="isAdmin || (hasApiKey && hasTextPermission && isCreator) || (isDev && forceShowEditButton)"
+              type="button"
               @click="switchViewMode('edit')"
-              class="px-4 py-1.5 text-sm font-medium border rounded-md"
-              :class="darkMode ? 'border-gray-600 text-gray-300 hover:bg-gray-800' : 'border-gray-300 text-gray-700 hover:bg-gray-50'"
+              class="px-3 py-1.5 text-xs sm:text-sm font-medium border rounded-md transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+              :class="darkMode ? 'border-gray-700 bg-gray-800 text-gray-200 hover:bg-gray-700' : 'border-gray-200 bg-white text-gray-700 hover:bg-gray-50'"
             >
               编辑内容
             </button>
@@ -841,7 +854,7 @@ onBeforeUnmount(() => {
         </div>
 
         <!-- 内容区域 - 根据不同模式显示不同的内容 -->
-        <div class="border rounded-lg shadow-sm overflow-hidden" :class="darkMode ? 'bg-gray-800 border-gray-700 text-white' : 'bg-white border-gray-200 text-gray-900'">
+        <div class="border rounded-lg overflow-hidden" :class="darkMode ? 'bg-gray-800 border-gray-700 text-white' : 'bg-white border-gray-200 text-gray-900'">
           <!-- 常规预览模式 - 显示Markdown渲染结果 -->
           <div v-if="viewMode === 'preview'" class="p-6">
             <PasteViewPreview
